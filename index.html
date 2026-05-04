@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camaçari Ativa – Plataforma de Ações Urbanas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand" onclick="showScreen('dashboard')">
+    <div class="brand-icon">⬡</div>
+    <div>
+      <span class="brand-name">Camaçari</span>
+      <span class="brand-sub">ATIVA</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="showScreen('dashboard')" data-screen="dashboard">Ações</a>
+    <a class="nav-link" onclick="showScreen('impacto')" data-screen="impacto">Impacto</a>
+    <a class="nav-link" onclick="showScreen('ranking')" data-screen="ranking">Ranking</a>
+    <a class="nav-link admin-link" onclick="showScreen('admin')" data-screen="admin">+ Nova Ação</a>
+  </div>
+  <div class="nav-user" onclick="showScreen('ranking')">
+    <div class="user-avatar">👤</div>
+    <div class="user-pts"><span id="nav-pts">0</span> pts</div>
+  </div>
+  <button class="nav-menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showScreen('dashboard');toggleMenu()">Ações</a>
+  <a onclick="showScreen('impacto');toggleMenu()">Impacto</a>
+  <a onclick="showScreen('ranking');toggleMenu()">Ranking</a>
+  <a onclick="showScreen('admin');toggleMenu()">+ Nova Ação</a>
+</div>
+
+<!-- SCREEN: DASHBOARD -->
+<div id="screen-dashboard" class="screen active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">🌱 Participe. Transforme. Pertença.</div>
+      <h1 class="hero-title">Ações Urbanas<br/><span class="hero-highlight">para Camaçari</span></h1>
+      <p class="hero-desc">Cidadãos e prefeitura unidos por mutirões, campanhas e atividades que renovam nossa cidade.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-ativas">0</div>
+        <div class="stat-label">Ações ativas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-participantes">0</div>
+        <div class="stat-label">Participantes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-concluidas">0</div>
+        <div class="stat-label">Concluídas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label>Bairro</label>
+        <select id="filter-bairro" onchange="renderAcoes()">
+          <option value="">Todos</option>
+          <option>Centro</option>
+          <option>Abrantes</option>
+          <option>Barra do Jacuípe</option>
+          <option>Dias d'Ávila</option>
+          <option>Monte Gordo</option>
+          <option>Portão</option>
+          <option>Novo Horizonte</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Tipo</label>
+        <select id="filter-tipo" onchange="renderAcoes()">
+          <option value="">Todos</option>
+          <option>Limpeza</option>
+          <option>Plantio</option>
+          <option>Manutenção</option>
+          <option>Educação</option>
+          <option>Saúde</option>
+          <option>Esporte</option>
+        </select>
+      </div>
+      <div class="filter-group search-group">
+        <label>Buscar</label>
+        <input type="text" id="filter-search" placeholder="Nome da ação..." oninput="renderAcoes()" />
+      </div>
+    </div>
+
+    <div class="acoes-grid" id="acoes-grid"></div>
+  </div>
+</div>
+
+<!-- SCREEN: DETALHE -->
+<div id="screen-detalhe" class="screen">
+  <div class="container">
+    <button class="btn-back" onclick="showScreen('dashboard')">← Voltar</button>
+    <div class="detalhe-card" id="detalhe-content"></div>
+  </div>
+</div>
+
+<!-- SCREEN: IMPACTO -->
+<div id="screen-impacto" class="screen">
+  <div class="container">
+    <div class="page-header">
+      <h2>Impacto Gerado</h2>
+      <p>Resultados reais das ações da nossa comunidade.</p>
+    </div>
+    <div class="impacto-grid">
+      <div class="impacto-card big">
+        <div class="impacto-icon">♻️</div>
+        <div class="impacto-num" id="imp-lixo">0 kg</div>
+        <div class="impacto-label">Resíduos recolhidos</div>
+      </div>
+      <div class="impacto-card big">
+        <div class="impacto-icon">🌳</div>
+        <div class="impacto-num" id="imp-arvores">0</div>
+        <div class="impacto-label">Árvores plantadas</div>
+      </div>
+      <div class="impacto-card big">
+        <div class="impacto-icon">🧑‍🤝‍🧑</div>
+        <div class="impacto-num" id="imp-pessoas">0</div>
+        <div class="impacto-label">Pessoas mobilizadas</div>
+      </div>
+      <div class="impacto-card big">
+        <div class="impacto-icon">📍</div>
+        <div class="impacto-num" id="imp-areas">0 m²</div>
+        <div class="impacto-label">Área revitalizada</div>
+      </div>
+    </div>
+    <div class="acoes-concluidas">
+      <h3>Ações Concluídas</h3>
+      <div id="lista-concluidas"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: RANKING -->
+<div id="screen-ranking" class="screen">
+  <div class="container">
+    <div class="page-header">
+      <h2>🏆 Ranking de Participantes</h2>
+      <p>Os cidadãos mais ativos de Camaçari.</p>
+    </div>
+    <div class="meu-perfil" id="meu-perfil"></div>
+    <div class="ranking-list" id="ranking-list"></div>
+  </div>
+</div>
+
+<!-- SCREEN: ADMIN -->
+<div id="screen-admin" class="screen">
+  <div class="container">
+    <div class="page-header">
+      <h2>➕ Nova Ação Urbana</h2>
+      <p>Cadastre uma nova ação para a comunidade.</p>
+    </div>
+    <div class="form-card">
+      <div class="form-group">
+        <label>Nome da Ação *</label>
+        <input type="text" id="f-nome" placeholder="Ex: Mutirão de Limpeza da Praia" />
+      </div>
+      <div class="form-group">
+        <label>Descrição *</label>
+        <textarea id="f-desc" rows="3" placeholder="Descreva os objetivos e atividades..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Bairro *</label>
+          <select id="f-bairro">
+            <option value="">Selecione...</option>
+            <option>Centro</option>
+            <option>Abrantes</option>
+            <option>Barra do Jacuípe</option>
+            <option>Dias d'Ávila</option>
+            <option>Monte Gordo</option>
+            <option>Portão</option>
+            <option>Novo Horizonte</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo *</label>
+          <select id="f-tipo">
+            <option value="">Selecione...</option>
+            <option>Limpeza</option>
+            <option>Plantio</option>
+            <option>Manutenção</option>
+            <option>Educação</option>
+            <option>Saúde</option>
+            <option>Esporte</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data *</label>
+          <input type="date" id="f-data" />
+        </div>
+        <div class="form-group">
+          <label>Horário *</label>
+          <input type="time" id="f-hora" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Local / Endereço *</label>
+        <input type="text" id="f-local" placeholder="Ex: Praça Central, s/n" />
+      </div>
+      <div class="form-group">
+        <label>Vagas disponíveis</label>
+        <input type="number" id="f-vagas" placeholder="50" min="1" />
+      </div>
+      <div id="form-msg" class="form-msg"></div>
+      <button class="btn-primary btn-full" onclick="criarAcao()">Publicar Ação</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
